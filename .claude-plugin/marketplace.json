@@ -1,0 +1,12 @@
+{
+  "name": "baremetal",
+  "owner": { "name": "Baremetal", "url": "https://baremetal.ch" },
+  "metadata": { "description": "Plugins from Baremetal: run iOS tests on a hosted Mac from Claude." },
+  "plugins": [
+    {
+      "name": "baremetal-jobs",
+      "source": "./",
+      "description": "Build an Xcode project and run its XCTest suite on a hosted Mac with an iOS Simulator, from any Claude session."
+    }
+  ]
+}

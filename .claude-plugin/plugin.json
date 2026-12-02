@@ -1,0 +1,11 @@
+{
+  "name": "baremetal-jobs",
+  "displayName": "Baremetal Jobs",
+  "version": "1.0.0",
+  "description": "Build an Xcode project and run its XCTest suite on a hosted Mac with an iOS Simulator, from any Claude session. Results come back in the conversation. Paid per minute from prepaid credit.",
+  "author": { "name": "Baremetal", "url": "https://baremetal.ch" },
+  "homepage": "https://baremetal.ch/jobs",
+  "privacyPolicyUrl": "https://baremetal.ch/privacy",
+  "license": "MIT",
+  "keywords": ["ios", "xcode", "xctest", "swift", "macos", "testing", "ci"]
+}
