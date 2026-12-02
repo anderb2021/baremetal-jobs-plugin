@@ -13,7 +13,9 @@ Call `get_account`. Report `balance.available_usd_cents` as dollars, and mention
 
 ## Add credit
 
-Give the user `funding_url`. They choose the amount and pay in their browser. Do not ask for card details and do not open the checkout for them. After they say they have paid, call `get_account` again to confirm the new balance. Refunds and a full statement are on the same page.
+Give the user `funding_url`. They choose the amount and pay in their browser. Do not ask for card details and do not open the checkout for them. After they say they have paid, call `get_account` again to confirm the new balance. A full statement is on the same page.
+
+A new account gets US$0.50 of starter credit the first time the user approves GitHub access, so a first run usually needs no payment. Credit the user buys is valid for 12 months and is not refundable, with the exceptions in the credit and refund policy at https://baremetal.ch/jobs/credits. Point the user to that page for refund questions. Do not promise a refund.
 
 ## What a run cost
 
