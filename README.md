@@ -25,6 +25,20 @@ In Claude on the web or desktop, add the Baremetal Jobs connector with the addre
 
 The project needs an `.xcodeproj` with a shared scheme. A run is capped at five minutes unless you ask for more, up to thirty.
 
+## Questions
+
+**Can I run iOS tests without a Mac?** Yes. The build and the tests run on a hosted Mac. Your side can be Linux, Windows, a cloud session or a chat.
+
+**How long does a run take, and what does it cost?** A small project takes about two minutes and costs about US$0.10. You set the limit for each run.
+
+**What does Claude get back?** The commit that ran, the passed, failed and skipped counts, each failing test with its assertion, or the compiler's errors if the project did not build. Claude can read them, fix the code, push and run again.
+
+**Do Swift packages work?** Public Swift packages are downloaded during the build. Packages in private repositories are not supported, and neither is a project that is only a Swift package with no `.xcodeproj`.
+
+**What is not supported?** CocoaPods workspaces, macOS, watchOS, tvOS and visionOS destinations, physical devices, code signing and secrets, and repositories with symbolic links or submodules.
+
+**Can I try it on a sample first?** Fork [baremetal-jobs-xctest-sample](https://github.com/anderb2021/baremetal-jobs-xctest-sample). Its branches show a passing run, failing tests, a compile failure and a Swift package dependency.
+
 ## Price
 
 US$0.05 per started minute, from prepaid credit. A five-minute cap reserves US$0.25, and unused minutes are released when the run ends. Runs that fail because of a service fault are not charged.
