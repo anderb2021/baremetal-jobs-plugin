@@ -20,7 +20,7 @@ In Claude on the web or desktop, add the Baremetal Jobs connector with the addre
 
 1. Add the plugin and connect the Baremetal Jobs connector. You sign in with your email. In Claude Code, run `/mcp`, choose `baremetal-jobs` and sign in.
 2. Ask Claude to run your iOS tests, for example "Run the tests on my `fix/login` branch with Baremetal Jobs."
-3. The first time you use a repository, Claude gives you a link to approve access to that repository on GitHub. Your first approval adds US$0.50 of starter credit, enough for a first run.
+3. The first time you use a repository, Claude gives you a link to approve access to that repository on GitHub. Your first approval adds US$2.00 of starter credit, enough for your first runs.
 4. After that, add credit when Claude gives you the funding link. You pay in your browser with Stripe.
 
 The project needs an `.xcodeproj` with a shared scheme. A run is capped at five minutes unless you ask for more, up to thirty.
@@ -43,7 +43,7 @@ The project needs an `.xcodeproj` with a shared scheme. A run is capped at five 
 
 US$0.05 per started minute, from prepaid credit. A five-minute cap reserves US$0.25, and unused minutes are released when the run ends. Runs that fail because of a service fault are not charged.
 
-A new account gets US$0.50 of starter credit with its first GitHub approval. Credit you buy is valid for 12 months and is not refundable, with the exceptions in the [credit and refund policy](https://baremetal.ch/jobs/credits).
+A new account gets US$2.00 of starter credit with its first GitHub approval. Credit you buy is valid for 12 months and is not refundable, with the exceptions in the [credit and refund policy](https://baremetal.ch/jobs/credits).
 
 ## Data
 
