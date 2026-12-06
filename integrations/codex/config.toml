@@ -1,0 +1,4 @@
+# Preview configuration: client acceptance testing is pending.
+[mcp_servers.baremetal-jobs]
+url = "https://jobs.baremetal.ch/mcp"
+default_tools_approval_mode = "prompt"

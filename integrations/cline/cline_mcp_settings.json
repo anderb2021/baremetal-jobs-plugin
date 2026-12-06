@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "baremetal-jobs": {
+      "type": "streamableHttp",
+      "url": "https://jobs.baremetal.ch/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

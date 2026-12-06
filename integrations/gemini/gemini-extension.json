@@ -1,0 +1,11 @@
+{
+  "name": "baremetal-jobs-preview",
+  "version": "0.1.0-preview.1",
+  "description": "Preview integration for running supported GitHub iOS Simulator XCTest projects on hosted macOS. Client acceptance testing pending.",
+  "mcpServers": {
+    "baremetal-jobs": {
+      "httpUrl": "https://jobs.baremetal.ch/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.anderb2021/baremetal-jobs",
+  "title": "Baremetal Jobs — iOS XCTest on hosted Macs",
+  "description": "Run Xcode builds and iOS Simulator tests on hosted Macs, with an explicit spending cap.",
+  "version": "1.0.1",
+  "websiteUrl": "https://baremetal.ch/jobs",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/anderb2021/baremetal-jobs-plugin/main/.claude-plugin/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://jobs.baremetal.ch/mcp"
+    }
+  ]
+}

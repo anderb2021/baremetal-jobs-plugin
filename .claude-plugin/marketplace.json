@@ -5,8 +5,9 @@
   "plugins": [
     {
       "name": "baremetal-jobs",
+      "version": "1.0.1",
       "source": "./",
-      "description": "Build an Xcode project and run its XCTest suite on a hosted Mac with an iOS Simulator, from any Claude session."
+      "description": "Build an Xcode project and verify a pushed commit with XCTest on a hosted Mac and iOS Simulator from Claude."
     }
   ]
 }

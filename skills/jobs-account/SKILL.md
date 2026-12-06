@@ -19,7 +19,9 @@ A new account gets US$2.00 of starter credit the first time the user approves Gi
 
 ## What a run cost
 
-Call `get_job` with the job ID. `charge.charged_usd_cents` is what was charged and `charge.released_usd_cents` is what was returned from the reservation. A job that ended as `platform_error` is not charged.
+Call `get_job` with the job ID. `charge.charged_usd_cents` is what was charged and `charge.released_usd_cents` is what was returned from the reservation. If a charge is still pending, say so; a missing amount is not a zero charge.
+
+A job that ended as `platform_error` is not charged. A compile failure in under 60 seconds of measured time is not charged for up to ten such runs per account in any 24 hours; other compile failures use the normal rate. Use the actual receipt for the job's charge, and the [credit and refund policy](https://baremetal.ch/jobs/credits) for the current terms. Checking a charge does not authorize a new test run.
 
 ## Registered commits
 

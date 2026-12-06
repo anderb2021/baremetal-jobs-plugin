@@ -8,13 +8,16 @@ Claude sends one commit of your GitHub repository to Baremetal Jobs. The commit 
 
 ## Install
 
-In Claude Code:
+In a Claude Code session, add the marketplace and install the plugin:
 
 ```
-/plugin install baremetal-jobs --marketplace anderb2021/baremetal-jobs-plugin
+/plugin marketplace add anderb2021/baremetal-jobs-plugin
+/plugin install baremetal-jobs@baremetal
 ```
 
 In Claude on the web or desktop, add the Baremetal Jobs connector with the address `https://jobs.baremetal.ch/mcp`.
+
+The documented client paths are Claude and Claude Code. See the [integration guides and verification status](integrations/README.md) for additional client configurations. Other MCP clients require their own sign-in and end-to-end verification before being described as supported.
 
 ## Use it
 
@@ -25,13 +28,25 @@ In Claude on the web or desktop, add the Baremetal Jobs connector with the addre
 
 The project needs an `.xcodeproj` with a shared scheme. A run is capped at five minutes unless you ask for more, up to thirty.
 
+## Agent workflows
+
+The plugin includes three reusable skills:
+
+| Workflow | Example request |
+| --- | --- |
+| [Run iOS tests](skills/run-ios-tests/SKILL.md) | "Run the XCTest suite on `fix/login` with a maximum spend of US$0.25." |
+| [Verify a pushed branch](skills/verify-pushed-branch/SKILL.md) | "Verify the pushed iOS PR on a clean Mac and report the exact commit, test results and cost. Cap this run at five minutes." |
+| [Manage the Jobs account](skills/jobs-account/SKILL.md) | "How much credit is available, and what did my last job cost?" |
+
+Branch verification pins a commit before queuing and returns evidence for that commit. Registration alone does not run a build. Additional runs and higher caps stay within the authorization and budget you give the agent.
+
 ## Questions
 
 **Can I run iOS tests without a Mac?** Yes. The build and the tests run on a hosted Mac. Your side can be Linux, Windows, a cloud session or a chat.
 
-**How long does a run take, and what does it cost?** A small project takes about two minutes and costs about US$0.10. You set the limit for each run.
+**How long does a run take, and what does it cost?** Duration depends on the project and queue. A run that uses two started minutes costs US$0.10. You set the limit for each run, and the receipt shows the actual charge.
 
-**What does Claude get back?** The commit that ran, the passed, failed and skipped counts, each failing test with its assertion, or the compiler's errors if the project did not build. Claude can read them, fix the code, push and run again.
+**What does Claude get back?** The commit that ran, the passed, failed and skipped counts, each failing test with its assertion, or the compiler's errors if the project did not build. With your authorization, Claude can use these results to fix the code, push and run again within your budget.
 
 **Do Swift packages work?** Public Swift packages are downloaded during the build. Packages in private repositories are not supported, and neither is a project that is only a Swift package with no `.xcodeproj`.
 
@@ -42,6 +57,8 @@ The project needs an `.xcodeproj` with a shared scheme. A run is capped at five 
 ## Price
 
 US$0.05 per started minute, from prepaid credit. A five-minute cap reserves US$0.25, and unused minutes are released when the run ends. Runs that fail because of a service fault are not charged.
+
+Compile failures in under 60 seconds of measured time are not charged for up to ten such runs per account in any 24 hours. Other compile failures use the normal rate. The job receipt shows the settled charge; see the [credit and refund policy](https://baremetal.ch/jobs/credits) for the current terms.
 
 A new account gets US$2.00 of starter credit with its first GitHub approval. Credit you buy is valid for 12 months and is not refundable, with the exceptions in the [credit and refund policy](https://baremetal.ch/jobs/credits).
 
