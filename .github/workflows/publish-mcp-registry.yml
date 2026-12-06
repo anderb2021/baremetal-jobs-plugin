@@ -1,0 +1,101 @@
+name: Publish MCP Registry listing
+
+on:
+  push:
+    branches: [main]
+    paths: [server.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'anderb2021/baremetal-jobs-plugin' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.21
+      MCP_PUBLISHER_SHA256: ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59
+
+    steps:
+      - name: Check out the reviewed manifest
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: Download and verify the official publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          publisher_dir="${RUNNER_TEMP}/mcp-publisher"
+          archive="${RUNNER_TEMP}/mcp-publisher_linux_amd64.tar.gz"
+          mkdir -p "$publisher_dir"
+          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error --retry 3 \
+            --output "$archive" \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          printf '%s  %s\n' "$MCP_PUBLISHER_SHA256" "$archive" | sha256sum --check --strict
+          tar --extract --gzip --file "$archive" --directory "$publisher_dir" mcp-publisher
+          printf '%s\n' "$publisher_dir" >> "$GITHUB_PATH"
+
+      - name: Validate the registry manifest
+        run: mcp-publisher validate server.json
+
+      - name: Authenticate with GitHub Actions OIDC
+        run: mcp-publisher login github-oidc
+
+      - name: Publish the remote MCP server
+        run: mcp-publisher publish server.json
+
+      - name: Verify the published version
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          expected = json.loads(Path("server.json").read_text())
+          name = urllib.parse.quote(expected["name"], safe="")
+          version = urllib.parse.quote(expected["version"], safe="")
+          url = f"https://registry.modelcontextprotocol.io/v0.1/servers/{name}/versions/{version}"
+          for attempt in range(5):
+              try:
+                  with urllib.request.urlopen(url, timeout=20) as response:
+                      record = json.load(response)
+                  break
+              except urllib.error.HTTPError as error:
+                  if error.code != 404 or attempt == 4:
+                      raise
+                  time.sleep(3)
+
+          actual = record["server"]
+          for key, value in expected.items():
+              if actual.get(key) != value:
+                  raise SystemExit(f"Registry verification failed for {key}")
+          official = record["_meta"]["io.modelcontextprotocol.registry/official"]
+          if official["status"] != "active":
+              raise SystemExit("The published version is not active")
+
+          print(f"Verified active registry version: {url}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(
+                  "## Published MCP Registry listing\n\n"
+                  f"- Server: `{expected['name']}`\n"
+                  f"- Version: `{expected['version']}`\n"
+                  f"- [Verified registry record]({url})\n"
+                  f"- MCP endpoint: {expected['remotes'][0]['url']}\n"
+              )
+          PY
