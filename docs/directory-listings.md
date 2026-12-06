@@ -34,12 +34,14 @@ The project needs an `.xcodeproj` with a shared scheme and must fit the document
 
 | Destination | Status on 6 December 2026 | Next action |
 | --- | --- | --- |
-| Official MCP Registry | Manifest and GitHub OIDC publishing workflow prepared; the exact public record is the source of truth for publication | Follow [registry publication](registry-publication.md); verify the active record |
+| Official MCP Registry | **Published and verified active**, version `1.0.1` | [Read the exact public record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.anderb2021%2Fbaremetal-jobs/versions/1.0.1); use [registry publication](registry-publication.md) for future updates |
 | [mcpservers.org](https://mcpservers.org/submit) | **Free submission confirmed** for Baremetal Jobs, Development category, remote endpoint and OAuth; site states review within two weeks | Wait for approval before calling the listing live; do not pay for an upgrade by default |
 | [Glama hosted connectors](https://glama.ai/mcp/connectors) | Official Registry import route identified; no ownership claim or test profile configured by this change | Check for the imported endpoint after Registry publication, then claim it and follow Glama's documented test-profile process |
 | [Claude directory](https://claude.ai/directory/manage) | Existing [Baremetal Jobs connector](https://claude.ai/directory/connectors/baremetal-jobs) is separate from the client plugin package | Check the owner dashboard for the plugin's status before creating a duplicate submission |
 | [Cline marketplace](https://github.com/cline/mcp-marketplace) | Client integration is a preview; no marketplace submission made | Complete OAuth and a capped test run in Cline, then meet the marketplace's current installation, repository and icon requirements |
 | [Gemini CLI extensions](https://geminicli.com/docs/extensions/releasing/) | Preview package is kept under `integrations/`; not submitted for automatic gallery discovery | Complete acceptance, then publish the tested extension with the required root manifest and discovery topic |
+
+The initial Registry publication completed on 6 December 2026. [GitHub Actions run 1](https://github.com/anderb2021/baremetal-jobs-plugin/actions/runs/47634235901) passed validation, GitHub OIDC authentication, publication and exact-version readback. A separate public API request also returned `status: active` and `isLatest: true` for `1.0.1`.
 
 Glama documents hourly imports of hosted Streamable HTTP endpoints from the official Registry. Import timing and ownership approval remain external to this repository. An OAuth-protected service may need a dedicated test profile for Glama's health checks. Do not provide a customer account, paid balance, private repository access, or a token in public metadata. The test account and access restrictions must be suitable for the directory's documented checks.
 
