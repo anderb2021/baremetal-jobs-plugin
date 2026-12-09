@@ -11,7 +11,7 @@
 
 The endpoint is `https://jobs.baremetal.ch/mcp`. These files contain no credentials, local server command or dependency installer. OAuth runs through the client and the service's browser flow. GitHub repository approval is a separate step. A user's console session token is not an MCP credential.
 
-Baremetal Jobs runs supported GitHub `.xcodeproj` projects with shared iOS Simulator XCTest schemes on hosted macOS. Registration checks the selected revision and project structure before compute. See the [product README](../README.md) and [canonical skills](../skills/) for the current supported scope and workflow.
+Baremetal Jobs runs supported GitHub `.xcodeproj` projects with shared iOS Simulator XCTest schemes on hosted macOS. Registration checks the selected revision and project structure before compute. See the [product README](../baremetal-jobs/README.md) and [canonical skills](../baremetal-jobs/skills/) for the current supported scope and workflow.
 
 ## Verify and build
 
@@ -23,7 +23,7 @@ python3 integrations/build_gemini_preview.py --output /tmp/baremetal-jobs-previe
 python3 integrations/validate.py --package /tmp/baremetal-jobs-preview
 ```
 
-The output directory must be new, outside this repository, and named `baremetal-jobs-preview`. The builder copies the canonical `skills/` tree and license, and records file hashes. It does not install a client, connect to the service, authorize an account, submit a job or publish anything. Choose another parent directory if `/tmp/baremetal-jobs-preview` already exists.
+The output directory must be new, outside this repository, and named `baremetal-jobs-preview`. The builder copies the canonical `baremetal-jobs/skills/` tree and license, and records file hashes. It does not install a client, connect to the service, authorize an account, submit a job or publish anything. Choose another parent directory if `/tmp/baremetal-jobs-preview` already exists.
 
 The validator checks this deliberately small configuration subset, consistent endpoints and versions, absence of stored credentials or automatic tool approval, shared-skill packaging and bundle hashes. This is static validation against the reviewed documentation, **not validation by the client applications**.
 

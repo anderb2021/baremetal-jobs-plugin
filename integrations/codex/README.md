@@ -28,7 +28,7 @@ Ask:
 
 > Use Baremetal Jobs `get_account` to check the connection. Do not register a project, start compute or purchase credit.
 
-Then follow registration and capped execution in the acceptance guide. Consult the canonical [run skill](../../skills/run-ios-tests/SKILL.md) for supported project scope; this TOML setup does not install the skill into Codex.
+Then follow registration and capped execution in the acceptance guide. Consult the canonical [run skill](../../baremetal-jobs/skills/run-ios-tests/SKILL.md) for supported project scope; this TOML setup does not install the skill into Codex.
 
 This is a manual MCP integration candidate. It is not a public OpenAI plugin submission or marketplace approval.
 

@@ -25,7 +25,7 @@ The current native format uses `mcpServers`. Legacy editor `servers` configurati
 
 ## Workflow
 
-After the connection check, follow registration and explicit capped-run prompts in the acceptance guide. The repository's [run skill](../../skills/run-ios-tests/SKILL.md) describes the product workflow; this configuration alone does not install that skill into Copilot.
+After the connection check, follow registration and explicit capped-run prompts in the acceptance guide. The repository's [run skill](../../baremetal-jobs/skills/run-ios-tests/SKILL.md) describes the product workflow; this configuration alone does not install that skill into Copilot.
 
 ## Primary sources
 

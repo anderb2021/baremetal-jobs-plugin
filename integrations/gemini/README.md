@@ -11,7 +11,7 @@ python3 integrations/build_gemini_preview.py --output /tmp/baremetal-jobs-previe
 python3 integrations/validate.py --package /tmp/baremetal-jobs-preview
 ```
 
-Choose a new directory outside the repository. Its final component must be `baremetal-jobs-preview`, matching the manifest name. The builder copies the canonical `skills/` tree, manifest, context and license into one self-contained directory. It does not install or run Gemini.
+Choose a new directory outside the repository. Its final component must be `baremetal-jobs-preview`, matching the manifest name. The builder copies the canonical `baremetal-jobs/skills/` tree, manifest, context and license into one self-contained directory. It does not install or run Gemini.
 
 ## Install for acceptance testing
 

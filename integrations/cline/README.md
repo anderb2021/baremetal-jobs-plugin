@@ -18,7 +18,7 @@ Ask:
 
 > Use Baremetal Jobs `get_account` to check the connection. Do not register a project, start compute or purchase credit.
 
-Then follow the acceptance sequence. Consult the canonical [run skill](../../skills/run-ios-tests/SKILL.md) for product limits and capped execution; this JSON configuration does not install the skill into Cline.
+Then follow the acceptance sequence. Consult the canonical [run skill](../../baremetal-jobs/skills/run-ios-tests/SKILL.md) for product limits and capped execution; this JSON configuration does not install the skill into Cline.
 
 ## Primary source
 
