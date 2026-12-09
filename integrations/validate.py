@@ -16,6 +16,8 @@ from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parent.parent
+# The Claude plugin is one folder of this repository, so the directory reads only plugin files.
+PLUGIN = ROOT / "baremetal-jobs"
 INTEGRATIONS = ROOT / "integrations"
 ENDPOINT = "https://jobs.baremetal.ch/mcp"
 SERVER = "baremetal-jobs"
@@ -50,12 +52,12 @@ def bundle_sources():
         "GEMINI.md": INTEGRATIONS / "gemini/GEMINI.md",
         "LICENSE": ROOT / "LICENSE",
     }
-    skill_root = ROOT / "skills"
+    skill_root = PLUGIN / "skills"
     require(skill_root.is_dir(), "Missing canonical skills directory")
     for path in sorted(skill_root.rglob("*")):
         require(not path.is_symlink(), f"Symlinks cannot enter preview package: {path}")
         if path.is_file():
-            sources[path.relative_to(ROOT).as_posix()] = path
+            sources[path.relative_to(PLUGIN).as_posix()] = path
     for name in ("run-ios-tests", "verify-pushed-branch", "jobs-account"):
         require(f"skills/{name}/SKILL.md" in sources, f"Missing canonical skill: {name}")
     for relative, source in sources.items():
@@ -67,7 +69,7 @@ def validate_sources():
     version = (INTEGRATIONS / "VERSION").read_text(encoding="utf-8").strip()
     require(re.fullmatch(r"\d+\.\d+\.\d+-preview\.\d+", version), "Expected a preview version")
 
-    canonical = read_json(ROOT / ".mcp.json")
+    canonical = read_json(PLUGIN / ".mcp.json")
     require(canonical["mcpServers"][SERVER]["url"] == ENDPOINT, "Canonical MCP endpoint drift")
 
     copilot = read_json(INTEGRATIONS / "copilot/mcp-config.json")
