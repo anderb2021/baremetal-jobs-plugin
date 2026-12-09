@@ -7,7 +7,7 @@
       "name": "baremetal-jobs",
       "version": "1.0.1",
       "source": "./",
-      "description": "Build an Xcode project and verify a pushed commit with XCTest on a hosted Mac and iOS Simulator from Claude."
+      "description": "Run iOS tests without a Mac. Claude builds your Xcode project on a hosted Mac, runs its XCTest suite on an iOS Simulator and returns failing tests or compiler errors, from Linux, Windows or a cloud session. US$0.05 per started minute from prepaid credit, with a time limit on every run."
     }
   ]
 }
