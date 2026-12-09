@@ -15,18 +15,40 @@ In a Claude Code session, add the marketplace and install the plugin:
 /plugin install baremetal-jobs@baremetal
 ```
 
+On Claude Code 2.1.275 or later, one line does both: `/plugin install baremetal-jobs --marketplace anderb2021/baremetal-jobs-plugin`.
+
 In Claude on the web or desktop, add the Baremetal Jobs connector with the address `https://jobs.baremetal.ch/mcp`.
 
 The documented client paths are Claude and Claude Code. See the [integration guides and verification status](integrations/README.md) for additional client configurations. Other MCP clients require their own sign-in and end-to-end verification before being described as supported.
 
 ## Use it
 
-1. Add the plugin and connect the Baremetal Jobs connector. You sign in with your email. In Claude Code, run `/mcp`, choose `baremetal-jobs` and sign in.
+1. Add the plugin and connect the Baremetal Jobs connector. You sign in with GitHub or your email address. In Claude Code, run `/mcp`, choose `baremetal-jobs` and sign in.
 2. Ask Claude to run your iOS tests, for example "Run the tests on my `fix/login` branch with Baremetal Jobs."
 3. The first time you use a repository, Claude gives you a link to approve access to that repository on GitHub. Your first approval adds US$2.00 of starter credit, enough for your first runs.
 4. After that, add credit when Claude gives you the funding link. You pay in your browser with Stripe.
 
 The project needs an `.xcodeproj` with a shared scheme. A run is capped at five minutes unless you ask for more, up to thirty.
+
+## Leave a note in your repository
+
+Claude Code reads a `CLAUDE.md` file at the top of a repository at the start of every session. Add these lines and any session opened on the project knows how to run its tests, on your machine or a teammate's:
+
+```markdown
+## iOS builds and tests
+
+This is an iOS project, and Xcode only runs on macOS.
+
+- On a Mac with Xcode, build and test locally with xcodebuild.
+- In a session without Xcode (Linux, Windows, a cloud or web session), the
+  XCTest suite can run on a hosted Mac through the Baremetal Jobs connector:
+  https://jobs.baremetal.ch/mcp
+- A hosted run tests a pushed commit, not the working folder. Push first.
+- A hosted run costs US$0.05 per started minute, with a five-minute limit by
+  default. Ask before starting one, and before raising the limit.
+```
+
+The note only tells Claude what is available. Each person still connects their own account, and Claude still asks before a run that spends credit.
 
 ## Agent workflows
 
