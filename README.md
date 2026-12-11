@@ -17,6 +17,26 @@ On Claude Code 2.1.275 or later, one line does both: `/plugin install baremetal-
 
 In Claude on the web or desktop, add the Baremetal Jobs connector with the address `https://jobs.baremetal.ch/mcp`.
 
+## Leave a note in your repository
+
+Claude Code reads a `CLAUDE.md` file at the top of a repository at the start of every session. Add these lines and any session opened on the project knows how to run its tests, on your machine or a teammate's:
+
+```markdown
+## iOS builds and tests
+
+This is an iOS project, and Xcode only runs on macOS.
+
+- On a Mac with Xcode, build and test locally with xcodebuild.
+- In a session without Xcode (Linux, Windows, a cloud or web session), the
+  XCTest suite can run on a hosted Mac through the Baremetal Jobs connector:
+  https://jobs.baremetal.ch/mcp
+- A hosted run tests a pushed commit, not the working folder. Push first.
+- A hosted run costs US$0.05 per started minute, with a five-minute limit by
+  default. Ask before starting one, and before raising the limit.
+```
+
+The note only tells Claude what is available. Each person still connects their own account, and Claude still asks before a run that spends credit.
+
 ## What is in this repository
 
 | Path | What it is |

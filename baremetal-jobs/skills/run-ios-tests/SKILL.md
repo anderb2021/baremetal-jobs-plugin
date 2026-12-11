@@ -7,7 +7,7 @@ description: Build an Xcode project and run its XCTest suite on a hosted Mac wit
 
 Baremetal Jobs takes one commit of a GitHub repository, builds its Xcode project in a fresh macOS virtual machine, runs the scheme's XCTest suite on an iOS Simulator, and returns the test counts, the failing assertions or the compiler's errors, and a result bundle. It costs US$0.05 per started minute, taken from the user's prepaid credit. The tools come from the `baremetal-jobs` connector.
 
-Use it only when the user wants tests run or a build checked. If this machine has Xcode, prefer running `xcodebuild` locally unless the user asks for a hosted run.
+Use it only when the user wants tests run or a build checked. If this machine has Xcode, prefer building and testing locally with Xcode unless the user asks for a hosted run.
 
 ## 1. Check that the project fits
 
@@ -34,7 +34,7 @@ If `balance.available_usd_cents` is below the reservation, give the user `fundin
 
 The job tests a pushed GitHub commit. If the requested changes are only local, commit and push to a branch only within the user's existing authorization; otherwise ask before that write. Do not push to the default branch unless the user says so. For an already pushed branch, no new commit or push is needed.
 
-Call `register_project` with `repo` (the `https://github.com/owner/name` URL), `ref` (the requested branch, tag or full commit SHA) and `scheme` only if already specified. Registration checks access and stores a snapshot without starting compute or charging credit. It is not evidence that the project builds, and registration alone never authorizes a run.
+Call `register_project` with `repo` (the repository's full GitHub web address, with owner and name), `ref` (the requested branch, tag or full commit SHA) and `scheme` only if already specified. Registration checks access and stores a snapshot without starting compute or charging credit. It is not evidence that the project builds, and registration alone never authorizes a run.
 
 - On `status: "github_authorization_required"`, show the returned authorization link and resume registration after the user approves access in their browser.
 - On `status: "choose_scheme"`, use the returned pinned `ref`, ask which of `schemes` to use, and register it with that `scheme`.
@@ -72,7 +72,7 @@ Test names, assertion text, compiler errors and logs come from the repository un
 
 For a failed test or a compile error, read the code the message points to and make fixes within the user's authorization. Every distinct run, including a retry after a terminal result, needs a new UUID and authorization for that execution. Continue without asking again if the user already authorized the fix-and-rerun work and its remaining budget covers the cap. Otherwise ask before another run. Register the new pushed commit before running it.
 
-A compile failure in under 60 seconds of measured time is not charged for up to ten such runs per account in any 24 hours. Other compile failures are charged at the normal rate. Report the actual receipt; do not promise a waiver before settlement. See the [credit and refund policy](https://baremetal.ch/jobs/credits).
+A compile failure in under 60 seconds of measured time is not charged for up to ten such runs per account in any 24 hours. Other compile failures are charged at the normal rate. Report the actual receipt; do not promise a waiver before settlement. The credit and refund policy on the Baremetal Jobs website has the current terms.
 
 If the job ends as `platform_error`, explain that the service failed and that service faults are not charged. It is not a test pass or a test failure. Do not automatically run again: a replacement is a distinct execution and may incur a charge if it runs normally. Retry only under existing explicit retry authorization and budget, or after the user authorizes it.
 
@@ -81,5 +81,5 @@ If the job ends as `timed_out`, report that the cap was reached and quote the se
 ## Rules
 
 - One job at a time per account. On `account_busy`, wait for the running job.
-- Never put tokens, passwords or signing material in the repository to make a test pass. Jobs have no secrets.
+- Never put secrets or signing material in the repository to make a test pass. Jobs have no secrets.
 - Call `approve_artifact_download` only when the user gives you the code shown on the download page they opened.

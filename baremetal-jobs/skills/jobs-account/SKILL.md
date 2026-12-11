@@ -15,13 +15,13 @@ Call `get_account`. Report `balance.available_usd_cents` as dollars, and mention
 
 Give the user `funding_url`. They choose the amount and pay in their browser. Do not ask for card details and do not open the checkout for them. After they say they have paid, call `get_account` again to confirm the new balance. A full statement is on the same page.
 
-A new account gets US$2.00 of starter credit the first time the user approves GitHub access, so a first run usually needs no payment. Credit the user buys is valid for 12 months and is not refundable, with the exceptions in the credit and refund policy at https://baremetal.ch/jobs/credits. Point the user to that page for refund questions. Do not promise a refund.
+A new account gets US$2.00 of starter credit the first time the user approves GitHub access, so a first run usually needs no payment. Credit the user buys is valid for 12 months and is not refundable, with the exceptions in the credit and refund policy on the Baremetal Jobs website. Point the user to that policy for refund questions. Do not promise a refund.
 
 ## What a run cost
 
 Call `get_job` with the job ID. `charge.charged_usd_cents` is what was charged and `charge.released_usd_cents` is what was returned from the reservation. If a charge is still pending, say so; a missing amount is not a zero charge.
 
-A job that ended as `platform_error` is not charged. A compile failure in under 60 seconds of measured time is not charged for up to ten such runs per account in any 24 hours; other compile failures use the normal rate. Use the actual receipt for the job's charge, and the [credit and refund policy](https://baremetal.ch/jobs/credits) for the current terms. Checking a charge does not authorize a new test run.
+A job that ended as `platform_error` is not charged. A compile failure in under 60 seconds of measured time is not charged for up to ten such runs per account in any 24 hours; other compile failures use the normal rate. Use the actual receipt for the job's charge, and the credit and refund policy on the Baremetal Jobs website for the current terms. Checking a charge does not authorize a new test run.
 
 ## Registered commits
 

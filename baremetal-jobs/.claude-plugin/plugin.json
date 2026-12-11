@@ -1,7 +1,7 @@
 {
   "name": "baremetal-jobs",
   "displayName": "Baremetal Jobs",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Run iOS tests without a Mac. Claude builds your Xcode project on a hosted Mac, runs its XCTest suite on an iOS Simulator and returns failing tests or compiler errors, from Linux, Windows or a cloud session. US$0.05 per started minute from prepaid credit, with a time limit on every run.",
   "author": { "name": "Baremetal", "url": "https://baremetal.ch" },
   "homepage": "https://baremetal.ch/jobs",
