@@ -1,19 +1,21 @@
 # Baremetal Jobs
 
-Build an Xcode project and run its XCTest suite on a hosted Mac, from a Claude conversation or a Claude Code session on any operating system.
+Build an Xcode project and run its XCTest suite on a hosted Mac, or only check that it compiles, from a Claude conversation or a Claude Code session on any operating system.
 
 ## What it does
 
 Claude sends one commit of your GitHub repository to Baremetal Jobs. The commit is built in a fresh macOS virtual machine and its tests run on an iOS Simulator. Claude gets back the commit that ran, the passed, failed and skipped counts, the failing assertions or the compiler's errors if the project did not build, and a link to the Xcode result bundle. The virtual machine is deleted after every run.
 
+If the project has no tests, or you only want to know that it builds, ask for a compile check. The scheme is built for the iOS Simulator and no test is run. Claude gets back that it compiled and how long the build took, or the compiler's errors.
+
 ## Use it
 
 1. Add the plugin from Claude's directory and connect the Baremetal Jobs connector when Claude asks. You sign in with GitHub or your email address.
-2. Ask Claude to run your iOS tests, for example "Run the tests on my `fix/login` branch with Baremetal Jobs."
+2. Ask Claude to run your iOS tests, for example "Run the tests on my `fix/login` branch with Baremetal Jobs." Or ask whether the project builds.
 3. The first time you use a repository, Claude gives you a link to approve access to that repository on GitHub. Your first approval adds US$2.00 of starter credit, enough for your first runs.
 4. After that, add credit when Claude gives you the funding link. You pay in your browser with Stripe.
 
-The project needs an `.xcodeproj` with a shared scheme. A run is capped at five minutes unless you ask for more, up to thirty.
+The project needs an `.xcodeproj` with a shared scheme. A test run needs tests in that scheme; a compile check does not. A run is capped at five minutes unless you ask for more, up to thirty.
 
 ## Agent workflows
 
@@ -39,15 +41,17 @@ Branch verification pins a commit before queuing and returns evidence for that c
 
 **What is not supported?** CocoaPods workspaces, macOS, watchOS, tvOS and visionOS destinations, physical devices, code signing and secrets, and repositories with symbolic links or submodules.
 
-**Can I try it on a sample first?** Fork [baremetal-jobs-xctest-sample](https://github.com/anderb2021/baremetal-jobs-xctest-sample). Its branches show a passing run, failing tests, a compile failure and a Swift package dependency.
+**My project has no tests. Can I still use it?** Yes. Ask Claude whether it builds. A compile check needs no test target and costs the same per started minute as a test run.
+
+**Can I try it on a sample first?** Yes. Ask Claude to run the Baremetal Jobs sample project. It needs no GitHub approval and takes about two minutes, and your account's first run of it, at the default five-minute limit, is free. To try the other outcomes, fork [baremetal-jobs-xctest-sample](https://github.com/anderb2021/baremetal-jobs-xctest-sample). Its branches show a passing run, failing tests, a compile failure and a Swift package dependency.
 
 ## Price
 
-US$0.05 per started minute, from prepaid credit. A five-minute cap reserves US$0.25, and unused minutes are released when the run ends. Runs that fail because of a service fault are not charged.
+US$0.05 per started minute, from prepaid credit, for a test run and for a compile check. A five-minute cap reserves US$0.25, and unused minutes are released when the run ends. Runs that fail because of a service fault are not charged.
 
 Compile failures in under 60 seconds of measured time are not charged for up to ten such runs per account in any 24 hours. Other compile failures use the normal rate. The job receipt shows the settled charge; see the [credit and refund policy](https://baremetal.ch/jobs/credits) for the current terms.
 
-A new account gets US$2.00 of starter credit with its first GitHub approval. Credit you buy is valid for 12 months and is not refundable, with the exceptions in the [credit and refund policy](https://baremetal.ch/jobs/credits).
+A new account gets US$2.00 of starter credit with its first GitHub approval, and its first run of the sample project is free. Credit you buy is valid for 12 months and is not refundable, with the exceptions in the [credit and refund policy](https://baremetal.ch/jobs/credits).
 
 ## Data
 
