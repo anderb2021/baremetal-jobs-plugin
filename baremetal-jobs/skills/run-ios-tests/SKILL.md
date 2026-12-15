@@ -1,13 +1,11 @@
 ---
 name: run-ios-tests
-description: Build an Xcode project and run its XCTest suite on a hosted Mac with an iOS Simulator through Baremetal Jobs, or only check that it compiles. Use when the user asks to run, check or fix iOS or Swift tests, or to confirm an Xcode project builds, and this session has no Mac with Xcode (a Linux, Windows or cloud session), or when they want a clean-machine run of a pushed commit.
+description: Build an Xcode project and run its XCTest suite on a hosted Mac with an iOS Simulator through Baremetal Jobs. Use when the user asks to run, check or fix iOS or Swift tests, or to confirm an Xcode project builds, and this session has no Mac with Xcode (a Linux, Windows or cloud session), or when they want a clean-machine run of a pushed commit.
 ---
 
 # Run iOS tests on a hosted Mac
 
 Baremetal Jobs takes one commit of a GitHub repository, builds its Xcode project in a fresh macOS virtual machine, runs the scheme's XCTest suite on an iOS Simulator, and returns the test counts, the failing assertions or the compiler's errors, and a result bundle. It costs US$0.05 per started minute, taken from the user's prepaid credit. The tools come from the `baremetal-jobs` connector.
-
-It can also run a compile check: the scheme is built for the iOS Simulator and no test is run. Use a compile check when the user only asks whether the code builds, or when the project has no tests. Run the tests when the user asks for tests.
 
 Use it only when the user wants tests run or a build checked. If this machine has Xcode, prefer building and testing locally with Xcode unless the user asks for a hosted run.
 
@@ -20,8 +18,7 @@ A project fits when all of these are true:
 - It is in a GitHub repository the user can push to.
 - It has an `.xcodeproj` with a shared scheme. To share one in Xcode: Product > Scheme > Manage Schemes, tick Shared, commit the `.xcscheme` file.
 - The commit is within `limits` (archive size, total size, file count) and has no symbolic links or submodules.
-- The scheme builds for the iOS Simulator, and the build and tests need no signing identity, device or secret.
-- For a test run, the scheme has tests. A compile check needs no test target.
+- The tests run on the iOS Simulator and need no signing identity, device or secret.
 
 If it does not fit, say which condition fails and stop. Read [limits and refusals](references/limits-and-refusals.md) when a requirement is unclear or a tool refuses the request.
 
@@ -47,7 +44,7 @@ Call `register_project` with `repo` (the repository's full GitHub web address, w
 ## 4. Run
 
 1. Generate one new UUID for this authorized execution. Keep it together with the complete submission arguments before calling the tool.
-2. Call `run_project_xctest` with `idempotency_key`, the registered `repo`, pinned `ref`, selected `scheme`, and an explicit `max_minutes` equal to the authorized cap. Always pass `max_minutes`, including when the cap is five minutes.
+2. Call `run_project_xctest` with `idempotency_key`, the registered `repo`, pinned `ref`, selected `scheme`, and an explicit `max_minutes` equal to the authorized cap. Always pass `max_minutes`, including when the cap is five minutes. For a compile check, call `run_project_build` with the same arguments instead. It costs the same per started minute.
 3. Act on the result:
    - A receipt with `job_id`: keep it, verify the confirmed `max_minutes` and `source` match the request, then follow that job. If they differ, report the discrepancy and do not submit another job to compensate.
    - `error: "submission_unconfirmed_retry_same_key"`, or a lost submission response: recover with the same key and identical arguments. Never change the key, ref, scheme or cap to recover an uncertain submission. If recovery keeps failing, preserve the request and explain that submission is unconfirmed; do not start a replacement.
