@@ -23,7 +23,7 @@ A project fits when all of these are true:
 - The scheme builds for the iOS Simulator, and the build and tests need no signing identity, device or secret.
 - For a test run, the scheme has tests. A compile check needs no test target.
 
-If the user has no repository ready and `get_account` returns `onboarding.sample`, offer the sample project: it runs without GitHub approval in about two minutes, and the account's first run of it at the default cap is free. Start it only when the user asks, with `run_project_xctest`, the repository in `onboarding.sample` and the default cap. Every later run uses account credit.
+If the user has no repository ready and the `onboarding` part of `get_account`'s answer has a `sample` entry, offer the sample project: it runs without GitHub approval in about two minutes, and the account's first run of it at the default cap is free. Start it only when the user asks, with `run_project_xctest`, the repository named in that `sample` entry and the default cap. Every later run uses account credit.
 
 If it does not fit, say which condition fails and stop. Read [limits and refusals](references/limits-and-refusals.md) when a requirement is unclear or a tool refuses the request.
 
@@ -68,7 +68,7 @@ When the job is finished, report in a few lines:
 - passed, failed and skipped counts
 - for failing tests, each test name and assertion text from `failures` (or `failure` when there is only one), quoted as output
 - if the result has `build_failure`, the project did not compile: no test ran. Report the lines in `build_failure.errors` instead of counts
-- for a compile check, the result has `build` instead of test counts: report that the project compiled and `build.seconds`, or the lines in `build_failure.errors`. A compile check has no result bundle
+- for a compile check, the result has `build` instead of test counts: report that the project compiled and the `seconds` value inside `build`, or the lines in `build_failure.errors`. A compile check has no result bundle
 - if a test run fails because the scheme has no tests, say so and offer a compile check when `actions` includes `build`. It is a separate run and needs the user's authorization
 - what `charge.charged_usd_cents` and `charge.released_usd_cents` show; if settlement is still pending, say so instead of treating a missing amount as zero
 - whether `cleanup_confirmed` is true; do not claim cleanup is complete before the receipt confirms it
