@@ -1,11 +1,13 @@
 ---
 name: run-ios-tests
-description: Build an Xcode project and run its XCTest suite on a hosted Mac with an iOS Simulator through Baremetal Jobs, or only check that it compiles. Use when the user asks to run, check or fix iOS or Swift tests, or to confirm an Xcode project builds, and this session has no Mac with Xcode (a Linux, Windows or cloud session), or when they want a clean-machine run of a pushed commit.
+description: Build an Xcode project and run its XCTest suite on a hosted Mac with an iOS Simulator through Baremetal Jobs. Use when the user asks to run, check or fix iOS or Swift tests, or to confirm an Xcode project builds, and this session has no Mac with Xcode (a Linux, Windows or cloud session), or when they want a clean-machine run of a pushed commit.
 ---
 
 # Run iOS tests on a hosted Mac
 
 Baremetal Jobs takes one commit of a GitHub repository, builds its Xcode project in a fresh macOS virtual machine, runs the scheme's XCTest suite on an iOS Simulator, and returns the test counts, the failing assertions or the compiler's errors, and a result bundle. It costs US$0.05 per started minute, taken from the user's prepaid credit. The tools come from the `baremetal-jobs` connector.
+
+It can also run a compile check: the scheme is built for the iOS Simulator and no test is run. Use a compile check when the user only asks whether the code builds, or when the project has no tests. Run the tests when the user asks for tests.
 
 Use it only when the user wants tests run or a build checked. If this machine has Xcode, prefer building and testing locally with Xcode unless the user asks for a hosted run.
 
