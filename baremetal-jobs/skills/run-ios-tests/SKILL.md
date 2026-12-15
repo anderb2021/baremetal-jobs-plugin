@@ -1,11 +1,13 @@
 ---
 name: run-ios-tests
-description: Build an Xcode project and run its XCTest suite on a hosted Mac with an iOS Simulator through Baremetal Jobs. Use when the user asks to run, check or fix iOS or Swift tests, or to confirm an Xcode project builds, and this session has no Mac with Xcode (a Linux, Windows or cloud session), or when they want a clean-machine run of a pushed commit.
+description: Build an Xcode project and run its XCTest suite on a hosted Mac with an iOS Simulator through Baremetal Jobs, or only check that it compiles. Use when the user asks to run, check or fix iOS or Swift tests, or to confirm an Xcode project builds, and this session has no Mac with Xcode (a Linux, Windows or cloud session), or when they want a clean-machine run of a pushed commit.
 ---
 
 # Run iOS tests on a hosted Mac
 
 Baremetal Jobs takes one commit of a GitHub repository, builds its Xcode project in a fresh macOS virtual machine, runs the scheme's XCTest suite on an iOS Simulator, and returns the test counts, the failing assertions or the compiler's errors, and a result bundle. It costs US$0.05 per started minute, taken from the user's prepaid credit. The tools come from the `baremetal-jobs` connector.
+
+It can also run a compile check: the scheme is built for the iOS Simulator and no test is run. Use a compile check when the user only asks whether the code builds, or when the project has no tests. Run the tests when the user asks for tests.
 
 Use it only when the user wants tests run or a build checked. If this machine has Xcode, prefer building and testing locally with Xcode unless the user asks for a hosted run.
 
@@ -18,7 +20,8 @@ A project fits when all of these are true:
 - It is in a GitHub repository the user can push to.
 - It has an `.xcodeproj` with a shared scheme. To share one in Xcode: Product > Scheme > Manage Schemes, tick Shared, commit the `.xcscheme` file.
 - The commit is within `limits` (archive size, total size, file count) and has no symbolic links or submodules.
-- The tests run on the iOS Simulator and need no signing identity, device or secret.
+- The scheme builds for the iOS Simulator, and the build and tests need no signing identity, device or secret.
+- For a test run, the scheme has tests. A compile check needs no test target.
 
 If it does not fit, say which condition fails and stop. Read [limits and refusals](references/limits-and-refusals.md) when a requirement is unclear or a tool refuses the request.
 
@@ -51,7 +54,6 @@ Call `register_project` with `repo` (the repository's full GitHub web address, w
    - `error: "idempotency_conflict"`: recover the original arguments. Do not invent a new key to bypass the conflict; a new key is only for a separately authorized execution.
    - `error: "insufficient_credit"`: show `funding_url` and `required_usd_cents`. Resume the same submission after funding, within the original authorization.
    - `job_submitted: false` with an access or scheme status: no job was queued. Resolve it through registration before resuming; this is different from an uncertain submission.
-   - `error: "action_unavailable"`: the compile check cannot run right now. Nothing was queued or reserved. Say so, and offer a test run only if the project has tests and the user wants one.
    - Any other refusal: follow the reference and applicable `next_action` within the user's authorization and budget. Do not retry in a tight loop.
 4. Call `get_job` at `poll_after_seconds` until `terminal` is true while the session can continue. While queued, tell the user once how many jobs are ahead and the estimated wait, or that the queue is paused. If polling must pause, give the user the job ID and resume with `get_job`; do not resubmit it.
 
