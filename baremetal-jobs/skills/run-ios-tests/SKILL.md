@@ -11,7 +11,7 @@ Use it only when the user wants tests run or a build checked. If this machine ha
 
 ## 1. Check that the project fits
 
-Call `get_account` once. It returns the balance, `limits` and `environment` (simulator runtime and Xcode build).
+Call `get_account` once. It returns the balance, `limits`, `environment` (simulator runtime and Xcode build) and `actions`, the kinds of run available now. A compile check is available only when `actions` includes `build`.
 
 A project fits when all of these are true:
 
@@ -51,7 +51,6 @@ Call `register_project` with `repo` (the repository's full GitHub web address, w
    - `error: "idempotency_conflict"`: recover the original arguments. Do not invent a new key to bypass the conflict; a new key is only for a separately authorized execution.
    - `error: "insufficient_credit"`: show `funding_url` and `required_usd_cents`. Resume the same submission after funding, within the original authorization.
    - `job_submitted: false` with an access or scheme status: no job was queued. Resolve it through registration before resuming; this is different from an uncertain submission.
-   - `error: "action_unavailable"`: the compile check cannot run right now. Nothing was queued or reserved. Say so, and offer a test run only if the project has tests and the user wants one.
    - Any other refusal: follow the reference and applicable `next_action` within the user's authorization and budget. Do not retry in a tight loop.
 4. Call `get_job` at `poll_after_seconds` until `terminal` is true while the session can continue. While queued, tell the user once how many jobs are ahead and the estimated wait, or that the queue is paused. If polling must pause, give the user the job ID and resume with `get_job`; do not resubmit it.
 
@@ -63,6 +62,8 @@ When the job is finished, report in a few lines:
 - passed, failed and skipped counts
 - for failing tests, each test name and assertion text from `failures` (or `failure` when there is only one), quoted as output
 - if the result has `build_failure`, the project did not compile: no test ran. Report the lines in `build_failure.errors` instead of counts
+- for a compile check, the result has `build` instead of test counts: report that the project compiled and the `seconds` value inside `build`. If it did not compile, report the compiler's error lines as the point above says. A compile check has no result bundle
+- if a test run fails because the scheme has no tests, say so and offer a compile check when `actions` includes `build`. It is a separate run and needs the user's authorization
 - what `charge.charged_usd_cents` and `charge.released_usd_cents` show; if settlement is still pending, say so instead of treating a missing amount as zero
 - whether `cleanup_confirmed` is true; do not claim cleanup is complete before the receipt confirms it
 - the result bundle link, if `artifact.available` is true. It opens a download page in the browser and expires after 24 hours.
