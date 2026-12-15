@@ -23,6 +23,8 @@ A project fits when all of these are true:
 - The scheme builds for the iOS Simulator, and the build and tests need no signing identity, device or secret.
 - For a test run, the scheme has tests. A compile check needs no test target.
 
+If the user has no repository ready and the `onboarding` part of `get_account`'s answer has a `sample` entry, offer the sample project: it runs without GitHub approval in about two minutes, and the account's first run of it at the default cap is free. Start it only when the user asks, with `run_project_xctest`, the repository named in that `sample` entry and the default cap. Every later run uses account credit.
+
 If it does not fit, say which condition fails and stop. Read [limits and refusals](references/limits-and-refusals.md) when a requirement is unclear or a tool refuses the request.
 
 ## 2. Agree the spend before the first run

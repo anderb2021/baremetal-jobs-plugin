@@ -45,6 +45,8 @@ Branch verification pins a commit before queuing and returns evidence for that c
 
 **My project has no tests. Can I still use it?** Yes. Ask Claude whether it builds. A compile check needs no test target and costs the same per started minute as a test run.
 
+**Is there a free first run?** Yes. Ask Claude to run the Baremetal Jobs sample project. It needs no GitHub approval and takes about two minutes, and your account's first run of it, at the default five-minute limit, is free.
+
 **Can I try it on a sample first?** Fork [baremetal-jobs-xctest-sample](https://github.com/anderb2021/baremetal-jobs-xctest-sample). Its branches show a passing run, failing tests, a compile failure and a Swift package dependency.
 
 ## Price
@@ -56,6 +58,8 @@ A compile check costs the same per started minute as a test run.
 Compile failures in under 60 seconds of measured time are not charged for up to ten such runs per account in any 24 hours. Other compile failures use the normal rate. The job receipt shows the settled charge; see the [credit and refund policy](https://baremetal.ch/jobs/credits) for the current terms.
 
 A new account gets US$2.00 of starter credit with its first GitHub approval. Credit you buy is valid for 12 months and is not refundable, with the exceptions in the [credit and refund policy](https://baremetal.ch/jobs/credits).
+
+An account's first run of the sample project, at the default five-minute limit, is also free.
 
 ## Data
 
