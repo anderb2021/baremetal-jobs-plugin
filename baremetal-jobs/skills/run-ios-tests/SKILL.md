@@ -68,7 +68,7 @@ When the job is finished, report in a few lines:
 - passed, failed and skipped counts
 - for failing tests, each test name and assertion text from `failures` (or `failure` when there is only one), quoted as output
 - if the result has `build_failure`, the project did not compile: no test ran. Report the lines in `build_failure.errors` instead of counts
-- for a compile check, the result has `build` instead of test counts: report that the project compiled and the `seconds` value inside `build`, or the lines in `build_failure.errors`. A compile check has no result bundle
+- for a compile check, the result has `build` instead of test counts: report that the project compiled and the `seconds` value inside `build`. If it did not compile, report the compiler's error lines as the point above says. A compile check has no result bundle
 - if a test run fails because the scheme has no tests, say so and offer a compile check when `actions` includes `build`. It is a separate run and needs the user's authorization
 - what `charge.charged_usd_cents` and `charge.released_usd_cents` show; if settlement is still pending, say so instead of treating a missing amount as zero
 - whether `cleanup_confirmed` is true; do not claim cleanup is complete before the receipt confirms it
