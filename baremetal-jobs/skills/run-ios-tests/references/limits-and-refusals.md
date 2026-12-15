@@ -29,7 +29,6 @@
 | `insufficient_credit` | Balance is below the reservation | Show `funding_url` and `required_usd_cents`; after funding resume with the original key, arguments and cap |
 | `account_busy` | Another job of this account is queued or running | Wait for it |
 | `queue_full` | The queue is full | Wait a few minutes, retry with the same key |
-| `action_unavailable` | The compile check cannot run right now | Nothing was queued or reserved. Do not retry in a loop. Offer a test run only if the project has tests and the user wants one |
 | `project_worker_offline`, `slot_fenced`, `admission_disabled` | The service is not taking runs right now | Nothing was reserved. Retry later with the same key |
 | `submission_unconfirmed_retry_same_key` | Submission may have succeeded but its receipt was not confirmed | Recover with the same key and identical arguments. Never start a replacement under a new key |
 | `idempotency_conflict` | The key was already used with other arguments | Recover the original arguments. Use a new key only for a separately authorized execution |
