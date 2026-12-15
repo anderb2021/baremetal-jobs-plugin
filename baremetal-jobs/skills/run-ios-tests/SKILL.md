@@ -44,13 +44,14 @@ Call `register_project` with `repo` (the repository's full GitHub web address, w
 ## 4. Run
 
 1. Generate one new UUID for this authorized execution. Keep it together with the complete submission arguments before calling the tool.
-2. Call `run_project_xctest` with `idempotency_key`, the registered `repo`, pinned `ref`, selected `scheme`, and an explicit `max_minutes` equal to the authorized cap. Always pass `max_minutes`, including when the cap is five minutes.
+2. Call `run_project_xctest` with `idempotency_key`, the registered `repo`, pinned `ref`, selected `scheme`, and an explicit `max_minutes` equal to the authorized cap. Always pass `max_minutes`, including when the cap is five minutes. For a compile check, call `run_project_build` with the same arguments instead. It costs the same per started minute.
 3. Act on the result:
    - A receipt with `job_id`: keep it, verify the confirmed `max_minutes` and `source` match the request, then follow that job. If they differ, report the discrepancy and do not submit another job to compensate.
    - `error: "submission_unconfirmed_retry_same_key"`, or a lost submission response: recover with the same key and identical arguments. Never change the key, ref, scheme or cap to recover an uncertain submission. If recovery keeps failing, preserve the request and explain that submission is unconfirmed; do not start a replacement.
    - `error: "idempotency_conflict"`: recover the original arguments. Do not invent a new key to bypass the conflict; a new key is only for a separately authorized execution.
    - `error: "insufficient_credit"`: show `funding_url` and `required_usd_cents`. Resume the same submission after funding, within the original authorization.
    - `job_submitted: false` with an access or scheme status: no job was queued. Resolve it through registration before resuming; this is different from an uncertain submission.
+   - `error: "action_unavailable"`: the compile check cannot run right now. Nothing was queued or reserved. Say so, and offer a test run only if the project has tests and the user wants one.
    - Any other refusal: follow the reference and applicable `next_action` within the user's authorization and budget. Do not retry in a tight loop.
 4. Call `get_job` at `poll_after_seconds` until `terminal` is true while the session can continue. While queued, tell the user once how many jobs are ahead and the estimated wait, or that the queue is paused. If polling must pause, give the user the job ID and resume with `get_job`; do not resubmit it.
 
