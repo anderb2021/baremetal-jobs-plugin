@@ -6,6 +6,8 @@
 | --- | --- | --- |
 | VS Code / Copilot | [Native configuration and reviewable install link](copilot/README.md) | Current official format reviewed; offline checks available |
 | Gemini CLI | [Locally built extension with shared skills](gemini/README.md) | Current official format reviewed; offline build checks available |
+| Cursor | [Project configuration](cursor/README.md) | Preview |
+| Windsurf | [Cascade configuration](windsurf/README.md) | Preview |
 | Cline | [Manual HTTP configuration and OAuth guide](cline/README.md) | Current official format reviewed; offline checks available |
 | Codex CLI | [Manual TOML configuration and OAuth guide](codex/README.md) | Current official format reviewed; offline checks available |
 

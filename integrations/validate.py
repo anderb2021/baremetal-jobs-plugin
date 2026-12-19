@@ -72,6 +72,9 @@ def validate_sources():
     canonical = read_json(PLUGIN / ".mcp.json")
     require(canonical["mcpServers"][SERVER]["url"] == ENDPOINT, "Canonical MCP endpoint drift")
 
+    for path, key in (("cursor/mcp.json", "url"), ("windsurf/mcp_config.json", "serverUrl")):
+        require(read_json(INTEGRATIONS / path) == {"mcpServers": {SERVER: {key: ENDPOINT}}},
+                f"Unexpected configuration in {path}")
     copilot = read_json(INTEGRATIONS / "copilot/mcp-config.json")
     require(copilot == {"mcpServers": {SERVER: {
         "type": "http", "url": ENDPOINT, "tools": ["*"]
