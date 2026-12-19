@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "baremetal-jobs": {
+      "url": "https://jobs.baremetal.ch/mcp"
+    }
+  }
+}

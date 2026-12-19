@@ -48,3 +48,22 @@ The note only tells Claude what is available. Each person still connects their o
 | [`docs/`](docs/) | Maintainer notes on registry publication and directory listings |
 
 Documentation and support: https://baremetal.ch/jobs
+
+## iOS starters
+
+| Fork or copy | Try it |
+| --- | --- |
+| [QueueTicket](https://github.com/anderb2021/queue-ticket-ios) | SwiftUI state and a stepper |
+| [MinuteMeter](https://github.com/anderb2021/minute-meter-ios) | AI-guided rounding and boundary tests |
+| [XCTest sample](https://github.com/anderb2021/baremetal-jobs-xctest-sample) | Compare passing, failing and broken builds |
+| [FocusCount](starters/FocusCount/) | Claude Code exercise with an interactive goal tracker |
+
+## Other clients (preview)
+
+- [Cursor](integrations/cursor/README.md)
+- [Codex CLI](integrations/codex/README.md)
+- [Gemini CLI](integrations/gemini/README.md)
+- [VS Code with Copilot](integrations/copilot/README.md)
+- [Windsurf](integrations/windsurf/README.md)
+
+Start with a read-only account check. Full client builds are pending verification.
